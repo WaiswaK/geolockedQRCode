@@ -1,0 +1,11 @@
+{
+  "name": "@geoqr/application",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@geoqr/domain": "*",
+    "@geoqr/infrastructure": "*",
+    "@geoqr/shared": "*"
+  }
+}

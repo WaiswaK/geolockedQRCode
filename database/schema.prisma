@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Event {
+  id             String          @id @default(cuid())
+  name           String
+  description    String?
+  venueName      String
+  latitude       Float
+  longitude      Float
+  radiusMeters   Int
+  startsAt       DateTime
+  endsAt         DateTime
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  qrCode         GeoQrCode?
+  registrations  Registration[]
+  accessAttempts AccessAttempt[]
+}
+
+model GeoQrCode {
+  id         String   @id @default(cuid())
+  eventId     String   @unique
+  publicToken String   @unique
+  accessUrl   String
+  createdAt   DateTime @default(now())
+  event       Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+}
+
+model Registration {
+  id             String   @id @default(cuid())
+  eventId        String
+  fullName       String
+  email          String
+  phone          String?
+  organization   String?
+  latitude       Float
+  longitude      Float
+  accuracyMeters Float?
+  distanceMeters Float
+  checkedInAt    DateTime @default(now())
+  event          Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, email])
+}
+
+model AccessAttempt {
+  id             String   @id @default(cuid())
+  eventId        String
+  publicToken    String
+  latitude       Float
+  longitude      Float
+  accuracyMeters Float?
+  distanceMeters Float
+  allowed        Boolean
+  reason         String
+  attemptedAt    DateTime @default(now())
+  event          Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+}

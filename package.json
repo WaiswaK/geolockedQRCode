@@ -1,0 +1,24 @@
+{
+  "name": "geolocked-qr-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "npm run dev --workspace @geoqr/api",
+    "dev:web": "npm run dev --workspace @geoqr/web",
+    "build": "npm run build --workspace @geoqr/api && npm run build --workspace @geoqr/web",
+    "db:generate": "npm run db:generate --workspace @geoqr/api",
+    "db:migrate": "npm run db:migrate --workspace @geoqr/api",
+    "db:deploy": "npm run db:deploy --workspace @geoqr/api",
+    "db:push": "npm run db:push --workspace @geoqr/api",
+    "db:seed": "npm run db:seed --workspace @geoqr/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
